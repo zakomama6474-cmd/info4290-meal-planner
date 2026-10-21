@@ -59,6 +59,8 @@ console.log("Meals state:", meals);
       .then((data) => {
     console.log(data);
     loadMeals();
+    setName("");
+    setDescription("");
 })
       .catch((error) => console.error(error));
   }}
