@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Body
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import create_engine, text
 
@@ -35,3 +35,23 @@ def get_meals():
             )
 
         return meals
+
+@app.post("/meals")
+def create_meal(meal=Body()):
+    with engine.connect() as connection:
+        connection.execute(
+            text(
+                """
+                INSERT INTO meals (name, description)
+                VALUES (:name, :description)
+                """
+            ),
+            {
+                "name": meal["name"],
+                "description": meal["description"]
+            }
+        )
+
+        connection.commit()
+
+    return {"message": "Meal created"}
