@@ -1,10 +1,24 @@
 import { useEffect, useState } from "react";
 
 function App() {
-     const [meals, setMeals] = useState([]);
+      const [meals, setMeals] = useState([]);
+      const [preferences, setPreferences] = useState([]);
+      const [dietaryPreference, setDietaryPreference] = useState("");
+      const [allergies, setAllergies] = useState("");
+      const [calorieGoal, setCalorieGoal] = useState("");
+      const [budgetGoal, setBudgetGoal] = useState("");
+
       const [name, setName] = useState("");
       const [description, setDescription] = useState("");
 
+    const loadPreferences = () => {
+    fetch("http://127.0.0.1:8000/preferences")
+        .then((response) => response.json())
+        .then((data) => {
+            setPreferences(data);
+        })
+        .catch((error) => console.error(error));
+};  
     const loadMeals = () => {
     fetch("http://127.0.0.1:8000/meals")
         .then((response) => response.json())
@@ -16,6 +30,7 @@ function App() {
 
      useEffect(() => {
     loadMeals();
+    loadPreferences();
 }, []);
     
 console.log("Meals state:", meals);
@@ -24,6 +39,7 @@ console.log("Meals state:", meals);
     <div> 
         <h1>Meal Planner</h1> 
         <h2>Add Meal</h2>
+        
 
         <input
   type="text"
@@ -68,8 +84,92 @@ console.log("Meals state:", meals);
   Add Meal
 </button>
 
-        <h3>Saved Meals</h3> 
-       
+<h2>Add Preferences</h2>
+
+<input
+  type="text"
+  placeholder="Dietary Preference"
+  value={dietaryPreference}
+  onChange={(e) => setDietaryPreference(e.target.value)}
+/>
+
+<br />
+
+<input
+  type="text"
+  placeholder="Allergies"
+  value={allergies}
+  onChange={(e) => setAllergies(e.target.value)}
+/>
+
+<br />
+
+<input
+  type="text"
+  placeholder="Calorie Goal"
+  value={calorieGoal}
+  onChange={(e) => setCalorieGoal(e.target.value)}
+/>
+
+<br />
+
+<input
+  type="text"
+  placeholder="Budget Goal"
+  value={budgetGoal}
+  onChange={(e) => setBudgetGoal(e.target.value)}
+/>
+
+<br />
+
+<button
+  onClick={() => {
+    fetch("http://127.0.0.1:8000/preferences", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        dietary_preference: dietaryPreference,
+        allergies: allergies,
+        calorie_goal: calorieGoal,
+        budget_goal: budgetGoal,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        console.log(data);
+        loadPreferences();
+        setDietaryPreference("");
+        setAllergies("");
+        setCalorieGoal("");
+        setBudgetGoal("");
+      })
+      .catch((error) => console.error(error));
+  }}
+>
+  Save Preferences
+</button>
+
+        <h3>User Preferences</h3>
+
+<ul>
+  {preferences.map((preference) => (
+    <li key={preference.id}>
+      Dietary Preference: {preference.dietary_preference}
+      <br />
+      Allergies: {preference.allergies}
+      <br />
+      Calorie Goal: {preference.calorie_goal}
+      <br />
+      Budget Goal: {preference.budget_goal}
+    </li>
+  ))}
+</ul>
+
+
+
+       <h4>Saved Meals</h4>
         <ul>
   {meals.map((meal) => (
     <li key={meal.id}>

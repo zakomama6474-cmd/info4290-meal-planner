@@ -35,6 +35,59 @@ def get_meals():
             )
 
         return meals
+@app.post("/preferences")
+def create_preference(preference=Body()):
+    with engine.connect() as connection:
+        connection.execute(
+            text(
+                """
+                INSERT INTO preferences (
+                    dietary_preference,
+                    allergies,
+                    calorie_goal,
+                    budget_goal
+                )
+                VALUES (
+                    :dietary_preference,
+                    :allergies,
+                    :calorie_goal,
+                    :budget_goal
+                )
+                """
+            ),
+            {
+                "dietary_preference": preference["dietary_preference"],
+                "allergies": preference["allergies"],
+                "calorie_goal": preference["calorie_goal"],
+                "budget_goal": preference["budget_goal"]
+            }
+        )
+
+        connection.commit()
+
+    return {"message": "Preference created"}
+
+@app.get("/preferences")
+def get_preferences():
+    with engine.connect() as connection:
+        result = connection.execute(
+            text("SELECT * FROM preferences")
+        )
+
+        preferences = []
+
+        for row in result:
+            preferences.append(
+                {
+                    "id": row.id,
+                    "dietary_preference": row.dietary_preference,
+                    "allergies": row.allergies,
+                    "calorie_goal": row.calorie_goal,
+                    "budget_goal": float(row.budget_goal),
+                }
+            )
+
+        return preferences
 
 @app.post("/meals")
 def create_meal(meal=Body()):
