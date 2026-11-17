@@ -7,6 +7,8 @@ function App() {
       const [allergies, setAllergies] = useState("");
       const [calorieGoal, setCalorieGoal] = useState("");
       const [budgetGoal, setBudgetGoal] = useState("");
+      const [estimatedCost, setEstimatedCost] = useState("");
+      const [filteredMeals, setFilteredMeals] = useState([]);
 
       const [name, setName] = useState("");
       const [description, setDescription] = useState("");
@@ -16,6 +18,7 @@ function App() {
         .then((response) => response.json())
         .then((data) => {
             setPreferences(data);
+            console.log(data);
         })
         .catch((error) => console.error(error));
 };  
@@ -24,16 +27,34 @@ function App() {
         .then((response) => response.json())
         .then((data) => {
             setMeals(data);
+            setFilteredMeals(data);
         })
         .catch((error) => console.error(error));
 };
+        
 
-     useEffect(() => {
+    useEffect(() => {
     loadMeals();
     loadPreferences();
 }, []);
     
 console.log("Meals state:", meals);
+const totalMealCost = filteredMeals.reduce(
+  (sum, meal) => sum + (meal.estimated_cost || 0),
+  0
+);
+
+let currentBudgetGoal = 0;
+
+if (preferences.length > 0) {
+  currentBudgetGoal = Number(
+    preferences[preferences.length - 1].budget_goal
+  );
+}
+
+const remainingBudget =
+  currentBudgetGoal - totalMealCost;
+
 
     return ( 
     <div> 
@@ -55,7 +76,14 @@ console.log("Meals state:", meals);
   placeholder="Description"
   value={description}
   onChange={(e) => setDescription(e.target.value)}
+/><input
+  type="number"
+  placeholder="Estimated Cost"
+  value={estimatedCost}
+  onChange={(e) => setEstimatedCost(e.target.value)}
 />
+
+<br />
 
 <br />
 
@@ -69,6 +97,7 @@ console.log("Meals state:", meals);
       body: JSON.stringify({
         name: name,
         description: description,
+        estimated_cost: estimatedCost,
       }),
     })
       .then((response) => response.json())
@@ -77,6 +106,7 @@ console.log("Meals state:", meals);
     loadMeals();
     setName("");
     setDescription("");
+    setEstimatedCost("");
 })
       .catch((error) => console.error(error));
   }}
@@ -167,16 +197,24 @@ console.log("Meals state:", meals);
   ))}
 </ul>
 
+<h3>Budget Goal: ${currentBudgetGoal.toFixed(2)}</h3>
 
+<h3>Remaining Budget: ${remainingBudget.toFixed(2)}</h3>
+
+<h3>Total Meal Cost: ${totalMealCost.toFixed(2)}</h3>
 
        <h4>Saved Meals</h4>
         <ul>
-  {meals.map((meal) => (
-    <li key={meal.id}>
-      <strong>{meal.name}</strong>
-      <br />
-      {meal.description}
-    </li>
+  {filteredMeals.map((meal) => (
+  <li key={meal.id}>
+  <strong>{meal.name}</strong>
+  <br />
+  {meal.description}
+  <br />
+  Category: {meal.dietary_category}
+  <br />
+Cost: ${meal.estimated_cost}
+</li>
   ))}
 </ul>
                 </div> 
