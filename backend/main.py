@@ -31,6 +31,9 @@ def get_meals():
                     "id": row.id,
                     "name": row.name,
                     "description": row.description,
+                    "dietary_category": row.dietary_category,
+                    "estimated_cost": float(row.estimated_cost) if row.estimated_cost is not None else 0
+
                 }
             )
 
@@ -95,13 +98,22 @@ def create_meal(meal=Body()):
         connection.execute(
             text(
                 """
-                INSERT INTO meals (name, description)
-                VALUES (:name, :description)
+                INSERT INTO meals (
+                    name,
+                    description,
+                    estimated_cost
+                )
+                VALUES (
+                    :name,
+                    :description,
+                    :estimated_cost
+                )
                 """
             ),
             {
                 "name": meal["name"],
-                "description": meal["description"]
+                "description": meal["description"],
+                "estimated_cost": meal["estimated_cost"]
             }
         )
 
