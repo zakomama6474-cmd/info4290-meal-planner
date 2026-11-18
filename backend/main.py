@@ -119,4 +119,50 @@ def create_meal(meal=Body()):
 
         connection.commit()
 
+@app.get("/weekly-plan")
+def get_weekly_plan():
+    with engine.connect() as connection:
+        result = connection.execute(
+            text("SELECT * FROM weekly_plan")
+        )
+
+        weekly_plan = []
+
+        for row in result:
+            weekly_plan.append(
+                {
+                    "id": row.id,
+                    "day_of_week": row.day_of_week,
+                    "meal_name": row.meal_name,
+                }
+            )
+
+        return weekly_plan
+
+@app.post("/weekly-plan")
+def create_weekly_plan(plan=Body()):
+    with engine.connect() as connection:
+        connection.execute(
+            text(
+                """
+                INSERT INTO weekly_plan (
+                    day_of_week,
+                    meal_name
+                )
+                VALUES (
+                    :day_of_week,
+                    :meal_name
+                )
+                """
+            ),
+            {
+                "day_of_week": plan["day_of_week"],
+                "meal_name": plan["meal_name"]
+            }
+        )
+
+        connection.commit()
+
+    return {"message": "Plan created"}
+
     return {"message": "Meal created"}

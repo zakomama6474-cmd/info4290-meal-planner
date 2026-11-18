@@ -9,6 +9,10 @@ function App() {
       const [budgetGoal, setBudgetGoal] = useState("");
       const [estimatedCost, setEstimatedCost] = useState("");
       const [filteredMeals, setFilteredMeals] = useState([]);
+      const [weeklyPlan, setWeeklyPlan] = useState([]);
+      const [dayOfWeek, setDayOfWeek] = useState("");
+      const [plannedMeal, setPlannedMeal] = useState("");
+
 
       const [name, setName] = useState("");
       const [description, setDescription] = useState("");
@@ -22,6 +26,16 @@ function App() {
         })
         .catch((error) => console.error(error));
 };  
+
+    const loadWeeklyPlan = () => {
+    fetch("http://127.0.0.1:8000/weekly-plan")
+        .then((response) => response.json())
+        .then((data) => {
+            setWeeklyPlan(data);
+        })
+        .catch((error) => console.error(error));
+};
+
     const loadMeals = () => {
     fetch("http://127.0.0.1:8000/meals")
         .then((response) => response.json())
@@ -36,6 +50,7 @@ function App() {
     useEffect(() => {
     loadMeals();
     loadPreferences();
+    loadWeeklyPlan();
 }, []);
     
 console.log("Meals state:", meals);
@@ -193,6 +208,57 @@ const remainingBudget =
       Calorie Goal: {preference.calorie_goal}
       <br />
       Budget Goal: {preference.budget_goal}
+    </li>
+  ))}
+</ul>
+
+<input
+  type="text"
+  placeholder="Day of Week"
+  value={dayOfWeek}
+  onChange={(e) => setDayOfWeek(e.target.value)}
+/>
+
+<br />
+
+<input
+  type="text"
+  placeholder="Meal Name"
+  value={plannedMeal}
+  onChange={(e) => setPlannedMeal(e.target.value)}
+/>
+
+<br />
+
+<button
+  onClick={() => {
+    fetch("http://127.0.0.1:8000/weekly-plan", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        day_of_week: dayOfWeek,
+        meal_name: plannedMeal,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        console.log(data);
+        loadWeeklyPlan();
+        setDayOfWeek("");
+        setPlannedMeal("");
+      })
+      .catch((error) => console.error(error));
+  }}
+>
+  Save Weekly Plan
+</button>
+
+<ul>
+  {weeklyPlan.map((plan) => (
+    <li key={plan.id}>
+      {plan.day_of_week}: {plan.meal_name}
     </li>
   ))}
 </ul>
