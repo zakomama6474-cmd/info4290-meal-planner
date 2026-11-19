@@ -165,4 +165,62 @@ def create_weekly_plan(plan=Body()):
 
     return {"message": "Plan created"}
 
+@app.get("/nutrition")
+def get_nutrition():
+    with engine.connect() as connection:
+        result = connection.execute(
+            text("SELECT * FROM meal_nutrition")
+        )
+
+        nutrition = []
+
+        for row in result:
+            nutrition.append(
+                {
+                    "id": row.id,
+                    "meal_name": row.meal_name,
+                    "calories": row.calories,
+                    "protein": row.protein,
+                    "carbohydrates": row.carbohydrates,
+                    "fat": row.fat
+                }
+            )
+
+        return nutrition
+
+@app.post("/nutrition")
+def create_nutrition(nutrition=Body()):
+    with engine.connect() as connection:
+        connection.execute(
+            text(
+                """
+                INSERT INTO meal_nutrition (
+                    meal_name,
+                    calories,
+                    protein,
+                    carbohydrates,
+                    fat
+                )
+                VALUES (
+                    :meal_name,
+                    :calories,
+                    :protein,
+                    :carbohydrates,
+                    :fat
+                )
+                """
+            ),
+            {
+                "meal_name": nutrition["meal_name"],
+                "calories": nutrition["calories"],
+                "protein": nutrition["protein"],
+                "carbohydrates": nutrition["carbohydrates"],
+                "fat": nutrition["fat"]
+            }
+        )
+
+        connection.commit()
+
+    return {"message": "Nutrition created"}
+
     return {"message": "Meal created"}

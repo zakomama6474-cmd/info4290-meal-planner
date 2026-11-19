@@ -13,6 +13,13 @@ function App() {
       const [dayOfWeek, setDayOfWeek] = useState("");
       const [plannedMeal, setPlannedMeal] = useState("");
 
+      const [nutrition, setNutrition] = useState([]);
+      const [mealNameNutrition, setMealNameNutrition] = useState("");
+      const [calories, setCalories] = useState("");
+      const [protein, setProtein] = useState("");
+      const [carbohydrates, setCarbohydrates] = useState("");
+      const [fat, setFat] = useState("");
+
 
       const [name, setName] = useState("");
       const [description, setDescription] = useState("");
@@ -46,11 +53,20 @@ function App() {
         .catch((error) => console.error(error));
 };
         
+    const loadNutrition = () => {
+    fetch("http://127.0.0.1:8000/nutrition")
+        .then((response) => response.json())
+        .then((data) => {
+            setNutrition(data);
+        })
+        .catch((error) => console.error(error));
+};
 
     useEffect(() => {
     loadMeals();
     loadPreferences();
     loadWeeklyPlan();
+    loadNutrition();
 }, []);
     
 console.log("Meals state:", meals);
@@ -148,6 +164,101 @@ const remainingBudget =
 />
 
 <br />
+
+<h2>Nutritional Analysis</h2>
+
+<input
+  type="text"
+  placeholder="Meal Name"
+  value={mealNameNutrition}
+  onChange={(e) => setMealNameNutrition(e.target.value)}
+/>
+
+<br />
+
+<input
+  type="number"
+  placeholder="Calories"
+  value={calories}
+  onChange={(e) => setCalories(e.target.value)}
+/>
+
+<br />
+
+<input
+  type="number"
+  placeholder="Protein"
+  value={protein}
+  onChange={(e) => setProtein(e.target.value)}
+/>
+
+<br />
+
+<input
+  type="number"
+  placeholder="Carbohydrates"
+  value={carbohydrates}
+  onChange={(e) => setCarbohydrates(e.target.value)}
+/>
+
+<br />
+
+<input
+  type="number"
+  placeholder="Fat"
+  value={fat}
+  onChange={(e) => setFat(e.target.value)}
+/>
+
+<br />
+
+<button
+  onClick={() => {
+    fetch("http://127.0.0.1:8000/nutrition", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        meal_name: mealNameNutrition,
+        calories: calories,
+        protein: protein,
+        carbohydrates: carbohydrates,
+        fat: fat,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        console.log(data);
+        loadNutrition();
+        setMealNameNutrition("");
+        setCalories("");
+        setProtein("");
+        setCarbohydrates("");
+        setFat("");
+      })
+      .catch((error) => console.error(error));
+  }}
+>
+  Save Nutrition
+</button>
+
+<ul>
+  {nutrition.map((item) => (
+    <li key={item.id}>
+      {item.meal_name}
+      <br />
+      Calories: {item.calories}
+      <br />
+      Protein: {item.protein}g
+      <br />
+      Carbohydrates: {item.carbohydrates}g
+      <br />
+      Fat: {item.fat}g
+    </li>
+  ))}
+</ul>
+
 
 <input
   type="text"
