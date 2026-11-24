@@ -165,11 +165,30 @@ def create_weekly_plan(plan=Body()):
 
     return {"message": "Plan created"}
 
-@app.get("/nutrition")
-def get_nutrition():
+@app.get("/nutrition/{food_name}")
+def get_nutrition(food_name: str):
     with engine.connect() as connection:
         result = connection.execute(
-            text("SELECT * FROM meal_nutrition")
+            text(
+                """
+                SELECT
+                    f.food_description_en,
+                    n.nutrient_name_en,
+                    a.nutrient_amount,
+                    n.nutrient_unit
+                FROM cnf_food f
+                JOIN cnf_nutrient_amount a
+                    ON f.food_code = a.food_code
+                JOIN cnf_nutrient n
+                    ON a.nutrient_code = n.nutrient_code
+                WHERE f.food_description_en ILIKE :food_name
+                AND a.nutrient_code IN (203, 204, 205, 208)
+                ORDER BY f.food_description_en
+                """
+            ),
+            {
+                "food_name": f"%{food_name}%"
+            }
         )
 
         nutrition = []
@@ -177,49 +196,14 @@ def get_nutrition():
         for row in result:
             nutrition.append(
                 {
-                    "id": row.id,
-                    "meal_name": row.meal_name,
-                    "calories": row.calories,
-                    "protein": row.protein,
-                    "carbohydrates": row.carbohydrates,
-                    "fat": row.fat
+                    "food": row.food_description_en,
+                    "nutrient": row.nutrient_name_en,
+                    "amount": float(row.nutrient_amount),
+                    "unit": row.nutrient_unit
                 }
             )
 
         return nutrition
-
-@app.post("/nutrition")
-def create_nutrition(nutrition=Body()):
-    with engine.connect() as connection:
-        connection.execute(
-            text(
-                """
-                INSERT INTO meal_nutrition (
-                    meal_name,
-                    calories,
-                    protein,
-                    carbohydrates,
-                    fat
-                )
-                VALUES (
-                    :meal_name,
-                    :calories,
-                    :protein,
-                    :carbohydrates,
-                    :fat
-                )
-                """
-            ),
-            {
-                "meal_name": nutrition["meal_name"],
-                "calories": nutrition["calories"],
-                "protein": nutrition["protein"],
-                "carbohydrates": nutrition["carbohydrates"],
-                "fat": nutrition["fat"]
-            }
-        )
-
-        connection.commit()
 
     return {"message": "Nutrition created"}
 

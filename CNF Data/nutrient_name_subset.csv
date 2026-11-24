@@ -1,0 +1,174 @@
+﻿Nutrient_Code,Nutrient_Name_EN,Nutrient_Unit
+203,Protein,Gram
+204,Fat (total lipids),Gram
+205,"Carbohydrate, total (by difference)",Gram
+207,"Ash, total",Gram
+208,Energy (kilocalories),kilocalorie
+210,Sucrose,Gram
+211,Glucose,Gram
+212,Fructose,Gram
+213,Lactose,Gram
+214,Maltose,Gram
+221,Alcohol,Gram
+255,Moisture,Gram
+260,Mannitol,Gram
+261,Sorbitol,Gram
+262,Caffeine,Milligram
+263,Theobromine,Milligram
+268,Energy (kilojoules),kilojoule
+269,"Sugars, total",Gram
+287,Galactose,Gram
+291,"Fibre, total dietary",Gram
+301,Calcium,Milligram
+303,Iron,Milligram
+304,Magnesium,Milligram
+305,Phosphorus,Milligram
+306,Potassium,Milligram
+307,Sodium,Milligram
+309,Zinc,Milligram
+312,Copper,Milligram
+315,Manganese,Milligram
+317,Selenium,Microgram
+319,Retinol,Microgram
+320,Retinol activity equivalents,Microgram
+321,Beta carotene,Microgram
+322,Alpha carotene,Microgram
+323,Alpha-tocopherol,Milligram
+324,Vitamin D (International Units),International Unit
+325,"Vitamin D2, ergocalciferol",Microgram
+326,"Vitamin D3, cholecalciferol",Microgram
+328,Vitamin D (D2 + D3),Microgram
+329,25-hydroxycholecalciferol,Microgram
+330,25-hydroxyergocalciferol,Microgram
+334,Beta cryptoxanthin,Microgram
+337,Lycopene,Microgram
+338,Lutein and zeaxanthin,Microgram
+341,Beta-tocopherol,Milligram
+342,Gamma-tocopherol,Milligram
+343,Delta-tocopherol,Milligram
+401,Vitamin C,Milligram
+404,Thiamine,Milligram
+405,Riboflavin,Milligram
+406,Niacin (nicotinic acid) preformed,Milligram
+409,Total niacin equivalent,Niacin Equivalents
+410,Pantothenic acid,Milligram
+415,Vitamin B-6,Milligram
+416,Biotin,Microgram
+417,Total folacin,Microgram
+418,Vitamin B-12,Microgram
+421,"Choline, total",Milligram
+428,Vitamin K (menaquinone-4),Microgram
+429,Vitamin K (dihydrophylloquinone),Microgram
+430,Vitamin K (phylloquinone),Microgram
+431,Folic acid,Microgram
+432,Naturally occurring folate,Microgram
+435,Dietary folate equivalents,Microgram
+454,Betaine,Milligram
+501,Tryptophan,Gram
+502,Threonine,Gram
+503,Isoleucine,Gram
+504,Leucine,Gram
+505,Lysine,Gram
+506,Methionine,Gram
+507,Cystine,Gram
+508,Phenylalanine,Gram
+509,Tyrosine,Gram
+510,Valine,Gram
+511,Arginine,Gram
+512,Histidine,Gram
+513,Alanine,Gram
+514,Aspartic acid,Gram
+515,Glutamic acid,Gram
+516,Glycine,Gram
+517,Proline,Gram
+518,Serine,Gram
+521,Hydroxyproline,Gram
+550,Aspartame,Milligram
+573,"Alpha-tocopherol, added",Milligram
+578,"Vitamin B-12, added",Microgram
+601,Cholesterol,Milligram
+605,"Fatty acids, trans, total",Gram
+606,"Fatty acids, saturated, total",Gram
+607,"Fatty acids, saturated, 4:0, butanoic",Gram
+608,"Fatty acids, saturated, 6:0, hexanoic",Gram
+609,"Fatty acids, saturated, 8:0, octanoic",Gram
+610,"Fatty acids, saturated, 10:0, decanoic",Gram
+611,"Fatty acids, saturated, 12:0, dodecanoic",Gram
+612,"Fatty acids, saturated, 14:0, tetradecanoic",Gram
+613,"Fatty acids, saturated, 16:0, hexadecanoic",Gram
+614,"Fatty acids, saturated, 18:0, octadecanoic",Gram
+615,"Fatty acids, saturated, 20:0, eicosanoic",Gram
+617,"Fatty acids, monounsaturated, 18:1undifferentiated, octadecenoic",Gram
+618,"Fatty acids, polyunsaturated, 18:2undifferentiated, linoleic, octadecadienoic",Gram
+619,"Fatty acids, polyunsaturated, 18:3undifferentiated, linolenic, octadecatrienoic",Gram
+620,"Fatty acids, polyunsaturated, 20:4, eicosatetraenoic",Gram
+621,"Fatty acids, polyunsaturated, 22:6 n-3, docosahexaenoic (DHA)",Gram
+624,"Fatty acids, saturated, 22:0, docosanoic",Gram
+625,"Fatty acids, monounsaturated, 14:1, tetradecenoic",Gram
+626,"Fatty acids, monounsaturated, 16:1undifferentiated, hexadecenoic",Gram
+627,"Fatty acids, polyunsaturated, 18:4, octadecatetraenoic",Gram
+628,"Fatty acids, monounsaturated, 20:1, eicosenoic",Gram
+629,"Fatty acids, polyunsaturated, 20:5 n-3, eicosapentaenoic (EPA)",Gram
+630,"Fatty acids, monounsaturated, 22:1undifferentiated, docosenoic",Gram
+631,"Fatty acids, polyunsaturated, 22:5 n-3, docosapentaenoic (DPA)",Gram
+636,Total plant sterol,Milligram
+638,Stigmasterol,Milligram
+639,Campesterol,Milligram
+641,Beta-sitosterol,Milligram
+645,"Fatty acids, monounsaturated, total",Gram
+646,"Fatty acids, polyunsaturated, total",Gram
+652,"Fatty acids, saturated, 15:0, pentadecanoic",Gram
+653,"Fatty acids, saturated, 17:0, heptadecanoic",Gram
+654,"Fatty acids, saturated, 24:0, tetracosanoic",Gram
+662,"Fatty acids, monounsaturated, 16:1t, hexadecenoic",Gram
+663,"Fatty acids, monounsaturated, 18:1t, octadecenoic",Gram
+664,"Fatty acids, monounsaturated, 22:1t, docosenoic",Gram
+665,"Fatty acids, polyunsaturated, 18:2t not further defined, linoleic, octadecadienoic",Gram
+666,"Fatty acids, polyunsaturated, 18:2i, linoleic, octadecadienoic",Gram
+669,"Fatty acids, polyunsaturated, 18:2t,t , octadecadienenoic",Gram
+670,"Fatty acids, polyunsaturated, conjugated, 18:2 cla, linoleic, octadecadienoic",Gram
+671,"Fatty acids, monounsaturated, 24:1c, tetracosenoic",Gram
+672,"Fatty acids, polyunsaturated, 20:2 c,c  eicosadienoic",Gram
+673,"Fatty acids, monounsaturated, 16:1c, hexadecenoic",Gram
+674,"Fatty acids, monounsaturated, 18:1c, octadecenoic",Gram
+675,"Fatty acids, polyunsaturated, 18:2 c,c n-6,  linoleic, octadecadienoic",Gram
+676,"Fatty acids, monounsaturated, 22:1c, docosenoic",Gram
+685,"Fatty acids, polyunsaturated, 18:3 c,c,c n-6, g-linolenic, octadecatrienoic",Gram
+687,"Fatty acids, monounsaturated, 17:1, heptadecenoic",Gram
+689,"Fatty acids, polyunsaturated, 20:3, eicosatrienoic",Gram
+693,"Fatty acids, total trans-monoenoic",Gram
+695,"Fatty acids, total trans-polyenoic",Gram
+696,"Fatty acids, saturated, 13:0 tridecanoic",Gram
+697,"Fatty acids, monounsaturated, 15:1, pentadecenoic",Gram
+851,"Fatty acids, polyunsaturated, 18:3 c,c,c n-3  linolenic, octadecatrienoic",Gram
+852,"Fatty acids, polyunsaturated, 20:3 n-3 eicosatrienoic",Gram
+853,"Fatty acids, polyunsaturated, 20:3 n-6, eicosatrienoic",Gram
+855,"Fatty acids, polyunsaturated, 20:4 n-6, arachidonic",Gram
+856,"Fatty acids, polyunsaturated, 18:3i, linolenic, octadecatrienoic",Gram
+857,"Fatty acids, polyunsaturated, 21:5",Gram
+858,"Fatty acids, polyunsaturated, 22:4 n-6, docosatetraenoic",Gram
+859,"Fatty acids, monounsaturated,  24:1undifferentiated, tetracosenoic",Gram
+860,"Fatty acids, monounsaturated, 12:1, lauroleic",Gram
+861,"Fatty acids, polyunsaturated, 22:3,",Gram
+862,"Fatty acids, polyunsaturated, 22:2, docosadienoic",Gram
+884,"Fatty acids, monounsaturated, 18:1 10c",Gram
+885,"Fatty acids, monounsaturated, 18:1 11c",Gram
+886,"Fatty acids, monounsaturated, 18:1 12c",Gram
+888,"Fatty acids, monounsaturated, 18:1 13c",Gram
+891,"Fatty acids, monounsaturated, 18:1 14c",Gram
+895,"Fatty acids, monounsaturated, 18:1 15c",Gram
+896,"Fatty acids, monounsaturated, 18:1 16c",Gram
+897,"Fatty acids, monounsaturated, 18:1 11t",Gram
+898,"Fatty acids, monounsaturated, 18:1 4t",Gram
+899,"Fatty acids, monounsaturated, 18:1 5t",Gram
+904,"Fatty acids, monounsaturated, 18:1 6t-8t",Gram
+905,"Fatty acids, monounsaturated, 18:1 10t",Gram
+906,"Fatty acids, monounsaturated, 18:1 12t",Gram
+907,"Fatty acids, monounsaturated, 18:1 13t + 14t + 6c-8c",Gram
+908,"Fatty acids, monounsaturated, 18:1 16t",Gram
+909,"Fatty acids, monounsaturated, 20:1 5c",Gram
+910,"Fatty acids, polyunsaturated, 18:2 9c,13c",Gram
+911,"Fatty acids, polyunsaturated, 18:2 9c,14c",Gram
+912,"Fatty acids, polyunsaturated, 18:2 9c,15c",Gram
+913,"Fatty acids, polyunsaturated, 22:5n-6",Gram
+1001,Fructans (inulin),Gram
