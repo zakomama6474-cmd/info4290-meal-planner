@@ -13,8 +13,6 @@ function App() {
       const [dayOfWeek, setDayOfWeek] = useState("");
       const [plannedMeal, setPlannedMeal] = useState("");
 
-      
-
       const [mealCandidates, setMealCandidates] = useState([]);
       const [selectedNutrition, setSelectedNutrition] = useState([]);
 
@@ -355,17 +353,20 @@ const remainingBudget =
 
 <h4>Nutritional Information</h4>
 
-<ul>
-  {selectedNutrition.map((item, index) => (
-    <li key={index}>
-      {item.food}
-      <br />
-      {item.nutrient}
-      <br />
-      {item.amount} {item.unit}
-    </li>
-  ))}
-</ul>
+<h4>Nutritional Information</h4>
+
+{selectedNutrition.length > 0 && (
+  <div>
+    <h5>{selectedNutrition[0].food}</h5>
+
+    {selectedNutrition.map((item, index) => (
+      <div key={index}>
+        <strong>{item.nutrient}</strong>: {item.amount} {item.unit}
+      </div>
+    ))}
+  </div>
+)}
+
 
     </div>
   );
