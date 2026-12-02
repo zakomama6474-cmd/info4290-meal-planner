@@ -13,9 +13,10 @@ function App() {
       const [dayOfWeek, setDayOfWeek] = useState("");
       const [plannedMeal, setPlannedMeal] = useState("");
 
-      const [nutrition, setNutrition] = useState([]);
-      const [foodSearch, setFoodSearch] = useState("");
+      
 
+      const [mealCandidates, setMealCandidates] = useState([]);
+      const [selectedNutrition, setSelectedNutrition] = useState([]);
 
       const [name, setName] = useState("");
       const [description, setDescription] = useState("");
@@ -271,30 +272,91 @@ const remainingBudget =
 
 <h2>Nutritional Analysis (CNF)</h2>
 
-<input
-  type="text"
-  placeholder="Search CNF Food"
-  value={foodSearch}
-  onChange={(e) => setFoodSearch(e.target.value)}
-/>
+
 
 <br />
 
-<button
-  onClick={() => {
-    fetch(`http://127.0.0.1:8000/nutrition/${foodSearch}`)
-      .then((response) => response.json())
-      .then((data) => {
-        setNutrition(data);
-      })
-      .catch((error) => console.error(error));
-  }}
->
-  Search Nutrition
-</button>
+
+
+{selectedNutrition.length > 0 && (
+  <div>
+    <h4>{selectedNutrition[0].food}</h4>
+
+    {selectedNutrition.map((item, index) => (
+      <p key={index}>
+        {item.nutrient}: {item.amount} {item.unit}
+      </p>
+    ))}
+  </div>
+)}
+
+<h3>Budget Goal: ${currentBudgetGoal.toFixed(2)}</h3>
+
+<h3>Remaining Budget: ${remainingBudget.toFixed(2)}</h3>
+
+<h3>Total Meal Cost: ${totalMealCost.toFixed(2)}</h3>
+
+<h4>Saved Meals</h4>
 
 <ul>
-  {nutrition.map((item, index) => (
+  {filteredMeals.map((meal) => (
+    <li key={meal.id}>
+      <strong>{meal.name}</strong>
+      <br />
+      {meal.description}
+      <br />
+      Category: {meal.dietary_category}
+      <br />
+      Cost: ${meal.estimated_cost}
+      <br />
+
+      <button
+        onClick={() => {
+          fetch(
+  `http://127.0.0.1:8000/meal-candidates/${encodeURIComponent(meal.name)}`
+)
+            .then((response) => response.json())
+            .then((data) => {
+    console.log("Candidates:", data);
+    setMealCandidates(data);
+})
+            .catch((error) => console.error(error));
+        }}
+      >
+        View Nutrition
+      </button>
+    </li>
+  ))}
+</ul>
+
+<h4>CNF Candidate Matches</h4>
+
+<ul>
+  {mealCandidates.map((candidate) => (
+    <li key={candidate.food_code}>
+      {candidate.food_description_en}
+
+      <button
+        onClick={() => {
+          fetch(`http://127.0.0.1:8000/food-nutrition/${candidate.food_code}`)
+            .then((response) => response.json())
+            .then((data) => {
+    console.log("Nutrition:", data);
+    setSelectedNutrition(data);
+})
+            .catch((error) => console.error(error));
+        }}
+      >
+        Show Nutrition
+      </button>
+    </li>
+  ))}
+</ul>
+
+<h4>Nutritional Information</h4>
+
+<ul>
+  {selectedNutrition.map((item, index) => (
     <li key={index}>
       {item.food}
       <br />
@@ -305,28 +367,8 @@ const remainingBudget =
   ))}
 </ul>
 
-<h3>Budget Goal: ${currentBudgetGoal.toFixed(2)}</h3>
+    </div>
+  );
+}
 
-<h3>Remaining Budget: ${remainingBudget.toFixed(2)}</h3>
-
-<h3>Total Meal Cost: ${totalMealCost.toFixed(2)}</h3>
-
-       <h4>Saved Meals</h4>
-        <ul>
-  {filteredMeals.map((meal) => (
-  <li key={meal.id}>
-  <strong>{meal.name}</strong>
-  <br />
-  {meal.description}
-  <br />
-  Category: {meal.dietary_category}
-  <br />
-Cost: ${meal.estimated_cost}
-</li>
-  ))}
-</ul>
-                </div> 
-                ); 
-            } 
-            
-            export default App;
+export default App;
